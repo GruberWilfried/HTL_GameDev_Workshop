@@ -4,12 +4,15 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEditor;
 
+#if UNITY_EDITOR
+
 public class ChildColorApplier : MonoBehaviour
 {
     [Header("Color Settings")]
     [SerializeField]
     private Color targetColor = Color.white;
 
+    
     [ContextMenu("Apply Color To Children")]
     public void ApplyColorToChildren()
     {
@@ -39,3 +42,4 @@ public class ChildColorApplier : MonoBehaviour
         Debug.Log($"Applied color {targetColor} to {graphics.Length} UI Graphics and {tmpTexts.Length} TMP components.", this);
     }
 }
+#endif
