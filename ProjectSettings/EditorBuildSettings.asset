@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_My3DGame/Scenes/StartScene.unity
+    guid: dc8798fce0e37d341b6dd2f6eac85c68
+  - enabled: 1
     path: Assets/Malbers Animations/Animal Controller/1 - Demos/-- 01 Main Demos
       --/2 - Mobile Human.unity
     guid: dde92e076e826bc4387fa522f8e10c2b
