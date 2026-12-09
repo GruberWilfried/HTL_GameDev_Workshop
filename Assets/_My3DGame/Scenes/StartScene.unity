@@ -394,6 +394,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbd15eacee2a2dc44bd094d5edd877d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  workshops:
+  - name: 14.12.2026
+    participants:
+    - id: TEILNEHMER A
+      sceneName: BaseLevel_EMPTY
+    - id: TEILNEHMER B
+      sceneName: BaseLevel
+    - id: TEILNEHMER C
+      sceneName: BaseLevel
+  - name: 11.01.2027
+    participants:
+    - id: TEILNEHMER D
+      sceneName: 
+    - id: TEILNEHMER E
+      sceneName: 
+    - id: TEILNEHMER F
+      sceneName: 
+  dropWorkshops: {fileID: 700600296}
+  dropParticipants: {fileID: 654254307}
   tmp_Text: {fileID: 490005940}
   tmp_Orientation: {fileID: 109652206}
 --- !u!4 &79319683
@@ -629,7 +648,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -689, y: -393}
+  m_AnchoredPosition: {x: 96, y: -171}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &128804958
@@ -1260,7 +1279,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 120, y: -408}
+  m_AnchoredPosition: {x: 110, y: -10}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &490005940
@@ -1751,7 +1770,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -512, y: -261}
+  m_AnchoredPosition: {x: -318, y: -135}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &654254307
@@ -1806,9 +1825,9 @@ MonoBehaviour:
     m_Options:
     - m_Text: ----
       m_Image: {fileID: 0}
-    - m_Text: Option B
+    - m_Text: 
       m_Image: {fileID: 0}
-    - m_Text: Option C
+    - m_Text: 
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1891,7 +1910,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -512, y: -26}
+  m_AnchoredPosition: {x: -318, y: 100}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &700600296
@@ -1944,11 +1963,11 @@ MonoBehaviour:
   m_Value: 0
   m_Options:
     m_Options:
-    - m_Text: 14.12.2026
+    - m_Text: 
       m_Image: {fileID: 0}
-    - m_Text: 11.01.2027
+    - m_Text: 
       m_Image: {fileID: 0}
-    - m_Text: Option C
+    - m_Text: 
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2523,7 +2542,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1083837522
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2540,7 +2559,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 575, y: 182}
+  m_AnchoredPosition: {x: 332, y: 79}
   m_SizeDelta: {x: 4096, y: 2128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1083837523
@@ -2609,7 +2628,7 @@ RectTransform:
   m_GameObject: {fileID: 1163378481}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.8538, y: 4.8538, z: 4.8538}
+  m_LocalScale: {x: 2.7943325, y: 2.7943325, z: 2.7943325}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 269060708}
@@ -2617,7 +2636,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 353, y: -117}
+  m_AnchoredPosition: {x: 224, y: 103}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1163378483
@@ -3888,7 +3907,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 14.12.2026
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

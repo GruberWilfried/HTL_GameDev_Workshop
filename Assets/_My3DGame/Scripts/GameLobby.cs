@@ -3,11 +3,54 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
+using System;
 
 public class GameLobby : MonoBehaviour
 {
+    [Header("Setup")]
+    public List<Workshop> workshops;
+
+    [Header("UI Elements")]
+
+    public TMP_Dropdown dropWorkshops;
+    public TMP_Dropdown dropParticipants;
+
     public TMP_Text tmp_Text;
     public TMP_Text tmp_Orientation;
+
+    private void Start()
+    {
+        dropWorkshops.options.Clear();
+        dropWorkshops.onValueChanged.AddListener(CreateParticipants);
+
+        for (int i = 0; i < workshops.Count; i++)
+        {
+            var data = new TMP_Dropdown.OptionData();
+            data.text = workshops[i].name;
+            dropWorkshops.options.Add(data);
+
+        }
+
+        if (workshops.Count > 0)
+        {
+            CreateParticipants(0);
+        }
+    }
+
+
+    void CreateParticipants(int id)
+    {
+        dropParticipants.options.Clear();
+
+        for (int i = 0; i < workshops[id].participants.Count; i++)
+        {
+            var data = new TMP_Dropdown.OptionData();
+            data.text = workshops[id].participants[i].id;
+            dropParticipants.options.Add(data);
+        }
+
+        dropParticipants.RefreshShownValue();
+    }
 
     // Start is called before the first frame update
     void Update()
@@ -29,14 +72,32 @@ public class GameLobby : MonoBehaviour
 
     public void StartPC()
     {
-        SceneManager.LoadScene("BaseLevel");
+        SceneManager.LoadScene(GetScene());
         SceneManager.LoadScene("Character_PC",LoadSceneMode.Additive);
+        Screen.fullScreen = true; // FullScreenMode.FullScreenWindow
     }
 
     public void StartSmartphone()
     {
-        SceneManager.LoadScene("BaseLevel");
+        SceneManager.LoadScene(GetScene());
         SceneManager.LoadScene("Character_Smartphone", LoadSceneMode.Additive);
+        Screen.fullScreen = true;
+    }
+
+    string GetScene()
+    {
+        string sceneName = "";
+
+        if (workshops[dropWorkshops.value].participants[dropParticipants.value].sceneName != string.Empty)
+        {
+            sceneName = workshops[dropWorkshops.value].participants[dropParticipants.value].sceneName;
+        }
+        else
+        {
+            sceneName = "BaseLevel";
+        }
+
+        return sceneName;
     }
 
     public void StartGame()
@@ -53,3 +114,21 @@ public class GameLobby : MonoBehaviour
         }
     }
 }
+
+[Serializable]
+public class Workshop
+{
+    public string name;
+    public List<Participants> participants;
+
+
+
+}
+
+[Serializable]
+public class Participants
+{
+    public string id;
+    public string sceneName;
+}
+

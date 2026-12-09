@@ -22,6 +22,9 @@ EditorBuildSettings:
     path: Assets/_My3DGame/Scenes/Character_Smartphone.unity
     guid: 1a51dc5405604c04784b138594c3fe6a
   - enabled: 1
-    path: Assets/_My3DGame/Scenes/BaseLevel.unity
+    path: Assets/_My3DGame/Scenes/LevelsScenes/BaseLevel.unity
     guid: 954dc5253549f684088a77874b3669e5
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/LevelsScenes/BaseLevel_EMPTY.unity
+    guid: 589f614a24cfe464db003b29d9138665
   m_configObjects: {}
