@@ -220,7 +220,7 @@ namespace MalbersAnimations
             if (obj == null) return false;
 
 
-            string path = AssetDatabase.GetAssetPath(obj.GetInstanceID());
+            string path = AssetDatabase.GetAssetPath(obj);
             if (path.Length > 0)
             {
                 if (Directory.Exists(path))

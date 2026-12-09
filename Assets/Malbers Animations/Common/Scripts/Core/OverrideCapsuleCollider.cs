@@ -56,7 +56,7 @@ namespace MalbersAnimations
         [Tooltip("[0: XAxis] [1:Y Axis] [2:Z Axis]")]
         [Min(0)] public int direction;
         [Min(0)] public float radius;
-        public PhysicMaterial material;
+        public PhysicsMaterial material;
 
         [Utilities.Flag]
         public CapsuleModifier modify;

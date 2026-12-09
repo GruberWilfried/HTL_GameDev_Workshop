@@ -120,10 +120,63 @@ namespace MalbersAnimations
 #if UNITY_2023_2_OR_NEWER
         //CINEMACHINE 3
         private CinemachineThirdPersonFollow CM3PFollow;
+        // Existing Malbers camera prefabs may still contain the CM2 follow component.
+#pragma warning disable CS0618
+        private Cinemachine3rdPersonFollow CM2PFollow;
+#pragma warning restore CS0618
 #else
         //CINEMACHINE 2
         private Cinemachine3rdPersonFollow CM3PFollow;
 #endif
+
+        private void SetFollowDistance(float value)
+        {
+#if UNITY_2023_2_OR_NEWER
+            if (CM3PFollow != null) CM3PFollow.CameraDistance = value;
+#pragma warning disable CS0618
+            else if (CM2PFollow != null) CM2PFollow.CameraDistance = value;
+#pragma warning restore CS0618
+#else
+            if (CM3PFollow != null) CM3PFollow.CameraDistance = value;
+#endif
+        }
+
+        private void SetFollowSide(float value)
+        {
+#if UNITY_2023_2_OR_NEWER
+            if (CM3PFollow != null) CM3PFollow.CameraSide = value;
+#pragma warning disable CS0618
+            else if (CM2PFollow != null) CM2PFollow.CameraSide = value;
+#pragma warning restore CS0618
+#else
+            if (CM3PFollow != null) CM3PFollow.CameraSide = value;
+#endif
+        }
+
+        private Vector3 GetFollowDamping()
+        {
+#if UNITY_2023_2_OR_NEWER
+            if (CM3PFollow != null) return CM3PFollow.Damping;
+#pragma warning disable CS0618
+            if (CM2PFollow != null) return CM2PFollow.Damping;
+#pragma warning restore CS0618
+#else
+            if (CM3PFollow != null) return CM3PFollow.Damping;
+#endif
+            return Vector3.zero;
+        }
+
+        private void SetFollowDamping(Vector3 value)
+        {
+#if UNITY_2023_2_OR_NEWER
+            if (CM3PFollow != null) CM3PFollow.Damping = value;
+#pragma warning disable CS0618
+            else if (CM2PFollow != null) CM2PFollow.Damping = value;
+#pragma warning restore CS0618
+#else
+            if (CM3PFollow != null) CM3PFollow.Damping = value;
+#endif
+        }
 
 
         [Disable] public float _cinemachineTargetYaw;
@@ -146,17 +199,18 @@ namespace MalbersAnimations
 #if UNITY_2023_2_OR_NEWER
             //CINEMACHINE 3
             CM3PFollow = this.FindComponent<CinemachineThirdPersonFollow>();
+#pragma warning disable CS0618
+            if (CM3PFollow == null)
+                CM2PFollow = this.FindComponent<Cinemachine3rdPersonFollow>();
+#pragma warning restore CS0618
 #else
             //CINEMACHINE 2
             CM3PFollow = this.FindComponent<Cinemachine3rdPersonFollow>();
 
 #endif
 
-            // if (CM3PFollow != null)
-            {
-                CM3PFollow.CameraDistance = CameraDistance;
-                CM3PFollow.CameraSide = CameraSide;
-            }
+            SetFollowDistance(CameraDistance);
+            SetFollowSide(CameraSide);
 
             UsingMouse.Value = true;
         }
@@ -175,7 +229,14 @@ namespace MalbersAnimations
             //CINEMACHINE 3
             //Find the Cinemachine camera Target
             if (TryGetComponent(out ThisCamera))
-                (ThisCamera as CinemachineCamera).Target.TrackingTarget = CamPivot.transform;
+            {
+                if (ThisCamera is CinemachineCamera camera3)
+                    camera3.Target.TrackingTarget = CamPivot;
+#pragma warning disable CS0618
+                else if (ThisCamera is CinemachineVirtualCamera camera2 && camera2.Follow == null)
+                    camera2.Follow = CamPivot;
+#pragma warning restore CS0618
+            }
 #else
             //CINEMACHINE 2
             //Find the Cinemachine camera target
@@ -444,6 +505,10 @@ namespace MalbersAnimations
                     cam.Priority.Enabled = false;
                 }
             }
+#pragma warning disable CS0618
+            else if (ThisCamera is CinemachineVirtualCamera legacyCam)
+                legacyCam.Priority = value ? priority : -1;
+#pragma warning restore CS0618
 #else
             //CINEMACHINE 2
             ThisCamera.Priority = value ? priority : -1;
@@ -455,10 +520,7 @@ namespace MalbersAnimations
         {
             CameraDistance.Value = newDistance;
 
-            if (CM3PFollow != null)
-            {
-                CM3PFollow.CameraDistance = CameraDistance;
-            }
+            SetFollowDistance(CameraDistance);
         }
 
         public void SetCameraSide(int value) => SetCameraSide((float)value);
@@ -467,7 +529,7 @@ namespace MalbersAnimations
             if (CameraSide != value)
             {
                 CameraSide = value;
-                CM3PFollow.CameraSide = CameraSide;
+                SetFollowSide(CameraSide);
             }
         }
 
@@ -476,12 +538,12 @@ namespace MalbersAnimations
         public void TargetTeleport(bool BehindTarget)
         {
             //Remove the damping for 5 frames so the camera can teleport correctly
-            var OldDamp = CM3PFollow.Damping;
-            CM3PFollow.Damping = Vector3.zero;
+            var OldDamp = GetFollowDamping();
+            SetFollowDamping(Vector3.zero);
 
             CameraMove(0, 0); //Teleport the Camera to the Target
 
-            this.Delay_Action(5, () => CM3PFollow.Damping = OldDamp);
+            this.Delay_Action(5, () => SetFollowDamping(OldDamp));
             if (BehindTarget) YawBehindTarget();
         }
 
@@ -500,7 +562,13 @@ namespace MalbersAnimations
         private void OnValidate()
         {
             if (Application.isPlaying && CM3PFollow != null)
-                CM3PFollow.CameraSide = CameraSide;
+                SetFollowSide(CameraSide);
+#if UNITY_2023_2_OR_NEWER
+#pragma warning disable CS0618
+            else if (Application.isPlaying && CM2PFollow != null)
+#pragma warning restore CS0618
+                SetFollowSide(CameraSide);
+#endif
         }
         private void Reset()
         {

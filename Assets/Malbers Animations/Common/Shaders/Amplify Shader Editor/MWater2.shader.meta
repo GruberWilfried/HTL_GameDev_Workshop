@@ -1,7 +1,12 @@
 fileFormatVersion: 2
 guid: 4ae65d730db1a154c9c3f1d2bda81cd1
-labels:
-- AllCreature
+AssetOrigin:
+  serializedVersion: 1
+  productId: 79902
+  packageName: Horse Animset Pro (Riding System)
+  packageVersion: 4.4.4c
+  assetPath: Assets/Malbers Animations/Common/Shaders/MWater2.shader
+  uploadId: 667313
 ShaderImporter:
   externalObjects: {}
   defaultTextures:

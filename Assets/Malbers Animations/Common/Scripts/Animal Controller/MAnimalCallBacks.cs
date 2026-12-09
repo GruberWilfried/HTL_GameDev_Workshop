@@ -136,7 +136,7 @@ namespace MalbersAnimations.Controller
         internal void ResetUPVector()
         {
             if (RB && !RB.isKinematic)
-                RB.velocity = Vector3.ProjectOnPlane(RB.velocity, UpVector);
+                RB.linearVelocity = Vector3.ProjectOnPlane(RB.linearVelocity, UpVector);
 
             AdditivePosition = Vector3.ProjectOnPlane(AdditivePosition, UpVector);
             DeltaPos = Vector3.ProjectOnPlane(DeltaPos, UpVector);

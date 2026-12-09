@@ -56,7 +56,7 @@ namespace MalbersAnimations.IK
 
         private void OnEnable()
         {
-            animatePhysics = animator.updateMode == AnimatorUpdateMode.AnimatePhysics;
+            animatePhysics = animator.updateMode == AnimatorUpdateMode.Fixed;
 
             if (animatePhysics)
                 StartCoroutine(SolveFixedUpdateIK());
