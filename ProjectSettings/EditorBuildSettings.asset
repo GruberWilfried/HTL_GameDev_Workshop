@@ -9,8 +9,7 @@ EditorBuildSettings:
     path: Assets/_My3DGame/Scenes/StartScene.unity
     guid: dc8798fce0e37d341b6dd2f6eac85c68
   - enabled: 0
-    path: Assets/Malbers Animations/Animal Controller/1 - Demos/-- 01 Main Demos
-      --/2 - Mobile Human.unity
+    path: Assets/Malbers Animations/Animal Controller/1 - Demos/-- 01 Main Demos --/2 - Mobile Human.unity
     guid: dde92e076e826bc4387fa522f8e10c2b
   - enabled: 0
     path: Assets/_My3DGame/Scenes/MainScene.unity
@@ -22,8 +21,17 @@ EditorBuildSettings:
     path: Assets/_My3DGame/Scenes/Character_Smartphone.unity
     guid: 1a51dc5405604c04784b138594c3fe6a
   - enabled: 1
+    path: Assets/_My3DGame/Scenes/Level2.unity
+    guid: b1a9b48cce5ef8a49b57cc92968289e7
+  - enabled: 1
     path: Assets/_My3DGame/Scenes/LevelsScenes/BaseLevel.unity
     guid: 954dc5253549f684088a77874b3669e5
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/Steve Gym.unity
+    guid: 1acc1c9e85bbcc94085b3bb40d8ab72e
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/LevelsScenes/Level Layouts/13 - Observatory Fragments.unity
+    guid: 8325fdd085ac5724e8a3028e775db570
   - enabled: 1
     path: Assets/_My3DGame/Scenes/LevelsScenes/BaseLevel_EMPTY.unity
     guid: 589f614a24cfe464db003b29d9138665
