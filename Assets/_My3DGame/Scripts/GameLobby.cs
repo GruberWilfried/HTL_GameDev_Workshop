@@ -72,9 +72,12 @@ public class GameLobby : MonoBehaviour
 
     public void StartPC()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        PCLevelControls.RequestCursorLock();
+#endif
+        Screen.fullScreen = true;
         SceneManager.LoadScene(GetScene());
-        SceneManager.LoadScene("Character_PC",LoadSceneMode.Additive);
-        Screen.fullScreen = true; // FullScreenMode.FullScreenWindow
+        SceneManager.LoadScene(PCLevelControls.CharacterScene, LoadSceneMode.Additive);
     }
 
     public void StartSmartphone()
