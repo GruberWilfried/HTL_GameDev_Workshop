@@ -90,7 +90,8 @@ Shader "Malbers/Color4x4"
 		
 
 		HLSLINCLUDE
-		#pragma target 4.5
+		// WebGL 2 uses the forward path and supports shader target 3.5.
+		#pragma target 3.5
 		#pragma prefer_hlslcc gles
 		// ensure rendering platforms toggle list is visible
 
@@ -2949,6 +2950,8 @@ Shader "Malbers/Color4x4"
 			
 
 			HLSLPROGRAM
+			#pragma target 4.5
+			#pragma exclude_renderers gles3 glcore
 
 			#define _NORMAL_DROPOFF_TS 1
 			#pragma multi_compile_instancing

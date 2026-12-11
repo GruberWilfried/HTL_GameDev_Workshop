@@ -65,7 +65,8 @@ Shader "Malbers/Masks8Toon"
 		
 
 		HLSLINCLUDE
-		#pragma target 4.5
+		// WebGL 2 uses the forward path and supports shader target 3.5.
+		#pragma target 3.5
 		#pragma prefer_hlslcc gles
 		// ensure rendering platforms toggle list is visible
 

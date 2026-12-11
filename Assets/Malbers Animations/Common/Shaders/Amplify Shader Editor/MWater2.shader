@@ -65,7 +65,8 @@ Shader "Malbers/MWater2"
 		
 
 		HLSLINCLUDE
-		#pragma target 4.5
+		// WebGL 2 uses the forward path and supports shader target 3.5.
+		#pragma target 3.5
 		#pragma prefer_hlslcc gles
 		// ensure rendering platforms toggle list is visible
 
@@ -2488,6 +2489,8 @@ Shader "Malbers/MWater2"
 			
 
 			HLSLPROGRAM
+			#pragma target 4.5
+			#pragma exclude_renderers gles3 glcore
 
 			#pragma shader_feature_local _RECEIVE_SHADOWS_OFF
 			#pragma multi_compile_instancing
