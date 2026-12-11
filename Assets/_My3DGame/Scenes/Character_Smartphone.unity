@@ -2476,11 +2476,71 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
       propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
       propertyPath: m_Delegates.Array.data[1].callback.m_PersistentCalls.m_Calls.Array.size
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 524897875}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 524897875}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: State_Pin
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: State_Pin_ByInput
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MalbersAnimations.Controller.MAnimal, MalbersAnimations
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: MalbersAnimations.Controller.MAnimal, MalbersAnimations
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 11400000, guid: e540d0fa5cbb6d148aaf89c2cf966b6a, type: 2}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: MalbersAnimations.StateID, MalbersAnimations
+      objectReference: {fileID: 0}
+    - target: {fileID: 114480477901029538, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
+      propertyPath: m_Delegates.Array.data[0].callback.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 224091793313488774, guid: 2d90c8002103596418d51ed31baf7dc7, type: 3}
       propertyPath: m_Pivot.x
@@ -2746,7 +2806,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2705885841081536602, guid: 9c48d1fd6bf45244a96eadfdeed449c3, type: 3}
       propertyPath: Editor_Tabs1
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2705885841081536602, guid: 9c48d1fd6bf45244a96eadfdeed449c3, type: 3}
+      propertyPath: Editor_Tabs2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2705885841081536602, guid: 9c48d1fd6bf45244a96eadfdeed449c3, type: 3}
       propertyPath: startWeapon.ConstantValue
@@ -2768,6 +2832,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 38380242135992867, guid: 9c48d1fd6bf45244a96eadfdeed449c3, type: 3}
   m_PrefabInstance: {fileID: 524897873}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &524897875 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 43985004378718040, guid: 9c48d1fd6bf45244a96eadfdeed449c3, type: 3}
+  m_PrefabInstance: {fileID: 524897873}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ee1fbf4dd84c7d4faf7900812b348a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &563949950
 PrefabInstance:
   m_ObjectHideFlags: 0

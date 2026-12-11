@@ -435,6 +435,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Zone Spring Pad
       objectReference: {fileID: 0}
+    - target: {fileID: 3993246647509399912, guid: 4b3fe6da59c436140a67deb123521a5d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5730421333190743928, guid: 4b3fe6da59c436140a67deb123521a5d, type: 3}
       propertyPath: Force.ConstantValue
       value: 50
