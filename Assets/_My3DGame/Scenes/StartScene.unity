@@ -396,26 +396,18 @@ MonoBehaviour:
   workshops:
   - name: 14.12.2026
     participants:
-    - id: TEILNEHMER A
-      sceneName: BaseLevel_EMPTY
-    - id: TEILNEHMER B
-      sceneName: BaseLevel
-    - id: TEILNEHMER C
-      sceneName: BaseLevel
-  - name: 11.01.2027
-    participants:
-    - id: TEILNEHMER D
-      sceneName: 
-    - id: TEILNEHMER E
-      sceneName: 
-    - id: TEILNEHMER F
-      sceneName: 
-  - name: Testing
-    participants:
-    - id: Observatory Fragments
-      sceneName: 13 - Observatory Fragments
-    - id: Indoor
-      sceneName: Level2
+    - id: 01
+      sceneName: Level4 - Photo Layout
+      levelLoadsPlayer: 1
+    - id: '02 '
+      sceneName: Level5 - Two Keys
+      levelLoadsPlayer: 1
+    - id: 03
+      sceneName: Level6 - Spike Chambers
+      levelLoadsPlayer: 1
+    - id: 04
+      sceneName: Level7 - Glider Switchback
+      levelLoadsPlayer: 1
   dropWorkshops: {fileID: 700600296}
   dropParticipants: {fileID: 654254307}
   tmp_Text: {fileID: 490005940}
@@ -539,7 +531,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &109652206
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1273,7 +1265,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &490005939
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2665,7 +2657,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 224, y: 103}
+  m_AnchoredPosition: {x: 224, y: -19}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1163378484

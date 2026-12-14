@@ -35,4 +35,19 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_My3DGame/Scenes/LevelsScenes/BaseLevel_EMPTY.unity
     guid: 589f614a24cfe464db003b29d9138665
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/Level3 - Glider Descent.unity
+    guid: 5c812b28308065540b28215be13697d3
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/Level4 - Photo Layout.unity
+    guid: 32a529a8292270844b6cca2fbd3b02fc
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/Level5 - Two Keys.unity
+    guid: dbe742a02c97e3146a0aea2eda7f79c4
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/Level6 - Spike Chambers.unity
+    guid: b6fcfd85812581b49a2e20dbd49feb74
+  - enabled: 1
+    path: Assets/_My3DGame/Scenes/Level7 - Glider Switchback.unity
+    guid: 0e4e5e763e213634f8ea9a0ec8cca390
   m_configObjects: {}

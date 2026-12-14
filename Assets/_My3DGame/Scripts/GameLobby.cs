@@ -49,6 +49,7 @@ public class GameLobby : MonoBehaviour
             dropParticipants.options.Add(data);
         }
 
+        dropParticipants.SetValueWithoutNotify(0);
         dropParticipants.RefreshShownValue();
     }
 
@@ -75,32 +76,25 @@ public class GameLobby : MonoBehaviour
 #if UNITY_WEBGL && !UNITY_EDITOR
         PCLevelControls.RequestCursorLock();
 #endif
-        Screen.fullScreen = true;
-        SceneManager.LoadScene(GetScene());
-        SceneManager.LoadScene(PCLevelControls.CharacterScene, LoadSceneMode.Additive);
+        Launch(false);
     }
 
     public void StartSmartphone()
     {
-        SceneManager.LoadScene(GetScene());
-        SceneManager.LoadScene("Character_Smartphone", LoadSceneMode.Additive);
-        Screen.fullScreen = true;
+        Launch(true);
     }
 
-    string GetScene()
+    private void Launch(bool mobile)
     {
-        string sceneName = "";
-
-        if (workshops[dropWorkshops.value].participants[dropParticipants.value].sceneName != string.Empty)
-        {
-            sceneName = workshops[dropWorkshops.value].participants[dropParticipants.value].sceneName;
-        }
-        else
-        {
-            sceneName = "BaseLevel";
-        }
-
-        return sceneName;
+        var participant = workshops[dropWorkshops.value].participants[dropParticipants.value];
+        string level = string.IsNullOrEmpty(participant.sceneName) ? "BaseLevel" : participant.sceneName;
+        Screen.fullScreen = true;
+        if (participant.levelLoadsPlayer)
+            WorkshopLevelPlayer.SelectControls(level, mobile);
+        SceneManager.LoadScene(level);
+        if (!participant.levelLoadsPlayer)
+            SceneManager.LoadScene(mobile ? WorkshopLevelPlayer.MobileCharacterScene : PCLevelControls.CharacterScene,
+                LoadSceneMode.Additive);
     }
 
     public void StartGame()
@@ -133,5 +127,6 @@ public class Participants
 {
     public string id;
     public string sceneName;
+    public bool levelLoadsPlayer;
 }
 
