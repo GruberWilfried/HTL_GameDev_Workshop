@@ -8,9 +8,6 @@ public sealed class PCLevelControls : MonoBehaviour
     private bool returningToStart;
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-    private bool wasLocked;
-    private bool wasFullscreen;
-
     public static void RequestCursorLock()
     {
         WebGLInput.stickyCursorLock = false;
@@ -47,21 +44,8 @@ public sealed class PCLevelControls : MonoBehaviour
         }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
-        bool isLocked = Cursor.lockState == CursorLockMode.Locked;
-        bool isFullscreen = Screen.fullScreen;
-
-        // The browser can consume Escape and release pointer lock or fullscreen itself.
-        if ((wasLocked && !isLocked) || (wasFullscreen && !isFullscreen))
-        {
-            ReturnToStart();
-            return;
-        }
-
-        wasLocked = isLocked;
-        wasFullscreen = isFullscreen;
-
-        // Retry on a gameplay click if the browser declined the initial request.
-        if (isFullscreen && !isLocked && Input.GetMouseButtonDown(0))
+        // Browsers can release pointer lock during a drag or fullscreen transition.
+        if (Cursor.lockState != CursorLockMode.Locked && Input.GetMouseButtonDown(0))
             RequestCursorLock();
 #endif
     }
