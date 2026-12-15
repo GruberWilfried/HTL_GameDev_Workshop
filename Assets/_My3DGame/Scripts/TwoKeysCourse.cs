@@ -75,6 +75,7 @@ public sealed class TwoKeysCourse : MonoBehaviour
     }
 
     public void RequestInteraction() => interactionRequested = true;
+    public bool CanInteract => !completed && !restarting && !string.IsNullOrEmpty(prompt);
 
     void Interact(Vector3 pos, bool use)
     {
