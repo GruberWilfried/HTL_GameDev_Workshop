@@ -1017,7 +1017,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Events:
-  - Event: {fileID: 11400000, guid: 2c1c9496a9bf71042bdc78e41c62123a, type: 2}
+  - Event: {fileID: 0}
     active: 1
     useInt: 0
     useFloat: 0
@@ -6991,7 +6991,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Delegates:
-  - eventID: 2
+  - eventID: 4
     callback:
       m_PersistentCalls:
         m_Calls:

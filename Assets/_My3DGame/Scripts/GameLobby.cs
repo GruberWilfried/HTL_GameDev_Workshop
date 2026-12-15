@@ -75,6 +75,7 @@ public class GameLobby : MonoBehaviour
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
         PCLevelControls.RequestCursorLock();
+        Screen.fullScreen = true;
 #endif
         Launch(false);
     }
@@ -88,7 +89,9 @@ public class GameLobby : MonoBehaviour
     {
         var participant = workshops[dropWorkshops.value].participants[dropParticipants.value];
         string level = string.IsNullOrEmpty(participant.sceneName) ? "BaseLevel" : participant.sceneName;
+#if !UNITY_WEBGL || UNITY_EDITOR
         Screen.fullScreen = true;
+#endif
         if (participant.levelLoadsPlayer)
             WorkshopLevelPlayer.SelectControls(level, mobile);
         SceneManager.LoadScene(level);
@@ -99,7 +102,7 @@ public class GameLobby : MonoBehaviour
 
     public void StartGame()
     {
-        if (Application.isMobilePlatform)
+        if (WorkshopLevelPlayer.UseMobileControls)
         {
             tmp_Text.text = "Smartphone";
             StartSmartphone();

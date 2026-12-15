@@ -7,11 +7,7 @@ public class WebGLFullscreenButton : Button
 {
     public override void OnPointerDown(PointerEventData eventData)
     {
-#if UNITY_WEBGL && !UNITY_EDITOR
-        // Desktop requests pointer lock before fullscreen when the Start button is activated.
-        if (Application.isMobilePlatform)
-            Screen.fullScreen = true;
-#else
+#if !UNITY_WEBGL || UNITY_EDITOR
         Screen.fullScreen = true;
 #endif
         base.OnPointerDown(eventData);

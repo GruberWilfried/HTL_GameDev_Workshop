@@ -3,12 +3,22 @@ using System.Linq;
 using MalbersAnimations;
 using MalbersAnimations.Controller;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public sealed class WorkshopLevelPlayer : MonoBehaviour
 {
     public const string MobileCharacterScene = "Character_Smartphone";
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+    [System.Runtime.InteropServices.DllImport("__Internal")]
+    private static extern int WorkshopUsesTouch();
+
+    public static bool UseMobileControls => WorkshopUsesTouch() != 0 || Application.isMobilePlatform;
+#else
+    public static bool UseMobileControls => Application.isMobilePlatform;
+#endif
 
     [SerializeField] private bool unlockGliderWithPickup;
     [SerializeField] private bool restartOnDeath = true;
@@ -28,7 +38,7 @@ public sealed class WorkshopLevelPlayer : MonoBehaviour
     private IEnumerator Start()
     {
         var level = gameObject.scene;
-        bool mobile = selectedLevel == level.name ? selectedMobile : Application.isMobilePlatform;
+        bool mobile = selectedLevel == level.name ? selectedMobile : UseMobileControls;
         string controlsName = mobile ? MobileCharacterScene : PCLevelControls.CharacterScene;
         yield return SceneManager.LoadSceneAsync(controlsName, LoadSceneMode.Additive);
 
@@ -56,6 +66,12 @@ public sealed class WorkshopLevelPlayer : MonoBehaviour
 
         if (mobile)
         {
+            if (!EventSystem.current)
+            {
+                var events = new GameObject("Mobile EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+                SceneManager.MoveGameObjectToScene(events, controls);
+            }
+
             var action = roots.SelectMany(root => root.GetComponentsInChildren<Button>(true))
                 .FirstOrDefault(button => button.name == "Mobile B Action");
             if (action)
